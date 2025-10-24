@@ -73,7 +73,7 @@ class _TasksListScreenState extends State<TasksListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tasks'),
+        title: const Text('Tasks '),
       ),
       body: ListView.builder(
         itemCount: _tasks.length,
