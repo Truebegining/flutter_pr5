@@ -14,6 +14,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late String _title;
   late String? _description;
+  late String? _imageUrl;
   late bool _isEditing;
 
   @override
@@ -22,6 +23,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     _isEditing = widget.task != null;
     _title = _isEditing ? widget.task!.title : '';
     _description = _isEditing ? widget.task!.description : null;
+    _imageUrl = _isEditing ? widget.task!.imageUrl : null;
   }
 
   void _saveTask() {
@@ -30,6 +32,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
       final resultTask = Task(
         title: _title,
         description: _description,
+        imageUrl: _imageUrl,
         isDone: _isEditing ? widget.task!.isDone : false,
         creationDate: _isEditing ? widget.task!.creationDate : DateTime.now(),
       );
@@ -74,6 +77,17 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
                 onSaved: (value) {
                   _description = value;
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                initialValue: _imageUrl,
+                decoration: const InputDecoration(
+                  labelText: 'Image URL (optional)',
+                  border: OutlineInputBorder(),
+                ),
+                onSaved: (value) {
+                  _imageUrl = value;
                 },
               ),
               const SizedBox(height: 20),

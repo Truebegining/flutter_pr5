@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import 'task_form.dart';
@@ -10,7 +11,14 @@ class TasksListScreen extends StatefulWidget {
 }
 
 class _TasksListScreenState extends State<TasksListScreen> {
-  final List<Task> _tasks = [];
+  final List<Task> _tasks = [
+    Task(
+      title: 'Task with an image',
+      description: 'This is a sample task.',
+      creationDate: DateTime.now(),
+      imageUrl: 'https://picsum.photos/250?image=9', // A sample image URL
+    )
+  ];
 
   void _addTask(Task task) {
     setState(() {
@@ -106,6 +114,20 @@ class _TasksListScreenState extends State<TasksListScreen> {
               ),
               subtitle: Text(
                   'Created: ${task.creationDate.toLocal().toString().substring(0, 16)}'),
+              trailing: task.imageUrl != null && task.imageUrl!.isNotEmpty
+                  ? SizedBox(
+                      width: 50,
+                      height: 50,
+                      child: CachedNetworkImage(
+                        imageUrl: task.imageUrl!,
+                        placeholder: (context, url) =>
+                            const CircularProgressIndicator(),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : null,
             ),
           );
         },
