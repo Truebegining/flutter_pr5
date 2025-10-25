@@ -11,10 +11,7 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 
-  awesome_package:
-    git:
-      url: https://github.com/some_developer/awesome_package.git
-      ref: v1.0.0
+
 
 
 
